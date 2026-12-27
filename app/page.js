@@ -27,7 +27,7 @@ export default function Home() {
         return;
       }
 
-      sessionStorage.setItem("playerNickname", nickname);
+      localStorage.setItem("playerNickname", nickname);
       window.location.href = "/home";
     } catch {
       setMessage("Ошибка сервера. Попробуйте позже.");
