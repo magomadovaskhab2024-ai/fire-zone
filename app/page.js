@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState } from "react";
@@ -20,24 +21,23 @@ export default function Home() {
       });
 
       const data = await response.json();
-      setMessage(data.message || data.error || "Готово");
 
-      if (response.ok) {
-        setNickname("");
-        setPassword("");
-        setTiktok("");
+      if (!response.ok) {
+        setMessage(data.error || "Ошибка регистрации");
+        return;
       }
+
+      sessionStorage.setItem("playerNickname", nickname);
+      window.location.href = "/home";
     } catch {
-      setMessage("Не удалось связаться с сервером.");
+      setMessage("Ошибка сервера. Попробуйте позже.");
     }
   }
 
   return (
-    <main>
+    <main className="container">
       <h1>FREE FIRE • СНС 1:1 🎁💸</h1>
-      <p style={{ textAlign: "center" }}>
-        Сообщество игроков Free Fire
-      </p>
+      <p>Сообщество игроков Free Fire</p>
 
       <form onSubmit={register}>
         <input
@@ -45,7 +45,6 @@ export default function Home() {
           value={nickname}
           onChange={(e) => setNickname(e.target.value)}
           required
-          maxLength={24}
         />
 
         <input
@@ -54,27 +53,24 @@ export default function Home() {
           value={password}
           onChange={(e) => setPassword(e.target.value)}
           required
-          minLength={8}
         />
 
         <input
           placeholder="TikTok (необязательно)"
           value={tiktok}
           onChange={(e) => setTiktok(e.target.value)}
-          maxLength={50}
         />
 
         <button type="submit">Зарегистрироваться</button>
       </form>
 
-      {message && (
-        <p style={{ textAlign: "center" }}>{message}</p>
-      )}
-
-      <p style={{ textAlign: "center", fontSize: 12, color: "#aaa" }}>
+      <p>{message}</p>
+      <small>
         Регистрация для сообщества. Не вводи пароль от игрового аккаунта
         или других личных сервисов.
-      </p>
+      </small>
     </main>
   );
 }
+
+
