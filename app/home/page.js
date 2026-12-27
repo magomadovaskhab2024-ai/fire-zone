@@ -7,7 +7,7 @@ export default function PlayerHome() {
   const [nickname, setNickname] = useState("");
 
   useEffect(() => {
-    const saved = sessionStorage.getItem("playerNickname");
+    const saved = localStorage.getItem("playerNickname")
     if (!saved) {
       window.location.href = "/";
       return;
